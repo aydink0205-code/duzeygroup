@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Düzey Group — Danışmanlık & Ticaret</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --blue-dark:#1A2E5A;
+    --blue-mid:#1E4080;
+    --blue:#2259B5;
+    --blue-light:#3A72CC;
+    --accent:#E8A020;
+    --white:#FFFFFF;
+    --off-white:#F4F7FC;
+    --gray-light:#E8EDF5;
+    --gray:#8A97AA;
+    --text:#1A2332;
+  }
+  body{font-family:'Open Sans',sans-serif;background:#fff;}
+  .site{max-width:960px;margin:0 auto;background:#fff;}
+
+  .topbar{background:var(--blue-dark);padding:7px 2rem;display:flex;align-items:center;justify-content:space-between;}
+  .topbar-left{display:flex;gap:1.5rem;}
+  .topbar-left a{color:rgba(255,255,255,0.65);font-size:12px;text-decoration:none;display:flex;align-items:center;gap:5px;}
+  .topbar-right{display:flex;gap:1rem;}
+  .topbar-right a{color:rgba(255,255,255,0.45);font-size:11px;text-decoration:none;}
+
+  nav{background:var(--blue-mid);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:70px;border-bottom:3px solid var(--blue-light);}
+  .logo-wrap{display:flex;align-items:center;gap:12px;}
+  .logo-main{color:#fff;font-family:'Montserrat',sans-serif;font-size:18px;font-weight:700;letter-spacing:2px;line-height:1.1;}
+  .logo-sub{color:rgba(255,255,255,0.5);font-size:9px;letter-spacing:2.5px;font-weight:500;text-transform:uppercase;}
+  .nav-links{display:flex;}
+  .nav-links a{color:rgba(255,255,255,0.8);font-size:13px;font-weight:500;text-decoration:none;padding:0 1.1rem;height:70px;display:flex;align-items:center;border-bottom:3px solid transparent;margin-bottom:-3px;transition:all .2s;font-family:'Montserrat',sans-serif;}
+  .nav-links a:hover{color:#fff;border-bottom-color:var(--accent);background:rgba(255,255,255,0.07);}
+
+  .hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue-mid) 60%,var(--blue) 100%);padding:0;position:relative;overflow:hidden;display:flex;align-items:center;}
+  .hero-content{position:relative;z-index:1;padding:3.5rem 2.5rem;flex:1;}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.85);font-size:11px;letter-spacing:2px;font-weight:600;padding:5px 14px;margin-bottom:1.2rem;font-family:'Montserrat',sans-serif;text-transform:uppercase;}
+  .hero h1{color:#fff;font-family:'Montserrat',sans-serif;font-size:clamp(28px,4vw,42px);font-weight:700;line-height:1.2;margin-bottom:1rem;}
+  .hero h1 span{color:var(--accent);}
+  .hero p{color:rgba(255,255,255,0.7);font-size:14px;max-width:480px;line-height:1.75;margin-bottom:2rem;}
+  .hero-btns{display:flex;gap:10px;}
+  .btn-accent{background:var(--accent);color:#fff;font-size:13px;font-weight:600;padding:11px 26px;border:none;cursor:pointer;font-family:'Montserrat',sans-serif;letter-spacing:.5px;}
+  .btn-outline{background:transparent;color:#fff;font-size:13px;font-weight:500;padding:10px 24px;border:1.5px solid rgba(255,255,255,0.4);cursor:pointer;font-family:'Montserrat',sans-serif;}
+  .hero-side{padding:2rem;display:flex;flex-direction:column;gap:10px;min-width:210px;}
+  .hero-stat{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);padding:14px 18px;text-align:center;}
+  .hero-stat-num{font-family:'Montserrat',sans-serif;font-size:28px;font-weight:700;color:#fff;}
+  .hero-stat-label{font-size:11px;color:rgba(255,255,255,0.6);margin-top:2px;}
+
+  .marquee-bar{background:var(--blue);padding:0;overflow:hidden;border-top:2px solid var(--blue-light);}
+  .marquee-inner{display:flex;white-space:nowrap;animation:marquee 24s linear infinite;padding:10px 0;}
+  .marquee-inner span{font-size:12px;font-weight:600;color:#fff;letter-spacing:1px;padding:0 2rem;font-family:'Montserrat',sans-serif;opacity:.85;}
+  .marquee-inner span::before{content:'●';margin-right:2rem;font-size:7px;color:var(--accent);}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  .about{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--gray-light);}
+  .about-text{padding:2.5rem 2rem;border-right:1px solid var(--gray-light);}
+  .section-tag{font-size:10px;font-weight:700;letter-spacing:2.5px;color:var(--blue);text-transform:uppercase;font-family:'Montserrat',sans-serif;margin-bottom:.6rem;display:flex;align-items:center;gap:6px;}
+  .section-tag::before{content:'';display:inline-block;width:20px;height:2px;background:var(--blue);}
+  .about-text h2{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:.9rem;line-height:1.35;}
+  .about-text p{font-size:13.5px;color:var(--gray);line-height:1.8;}
+  .about-stats{display:grid;grid-template-columns:1fr 1fr;}
+  .stat{padding:1.4rem 1.8rem;border-bottom:1px solid var(--gray-light);border-right:1px solid var(--gray-light);}
+  .stat:nth-child(even){border-right:none;}
+  .stat:nth-child(3),.stat:nth-child(4){border-bottom:none;}
+  .stat-num{font-family:'Montserrat',sans-serif;font-size:32px;font-weight:700;color:var(--blue);}
+  .stat-label{font-size:11px;color:var(--gray);letter-spacing:.4px;margin-top:3px;}
+
+  .sec-header{padding:2rem 2rem .8rem;background:var(--off-white);border-top:1px solid var(--gray-light);border-bottom:1px solid var(--gray-light);}
+  .sec-header h2{font-family:'Montserrat',sans-serif;font-size:20px;font-weight:700;color:var(--text);}
+  .sec-header p{font-size:12.5px;color:var(--gray);margin-top:.25rem;}
+
+  .company-card{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:1.2rem;padding:1.3rem 2rem;border-bottom:1px solid var(--gray-light);transition:background .18s;cursor:pointer;}
+  .company-card:hover{background:var(--off-white);}
+  .company-card:hover .co-icon{background:var(--blue);color:#fff;border-color:var(--blue);}
+  .co-icon{width:50px;height:50px;display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:var(--blue);border:2px solid var(--blue-light);background:var(--off-white);flex-shrink:0;transition:all .18s;}
+  .co-name{font-family:'Montserrat',sans-serif;font-size:15px;font-weight:600;color:var(--text);margin-bottom:2px;}
+  .co-sector{font-size:10px;color:var(--blue-light);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+  .co-desc{font-size:12.5px;color:var(--gray);line-height:1.5;}
+  .co-link{font-size:12px;color:var(--blue);font-weight:600;text-decoration:none;border:1.5px solid var(--blue-light);padding:7px 16px;white-space:nowrap;transition:all .2s;font-family:'Montserrat',sans-serif;}
+  .co-link:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+
+  .services{display:grid;grid-template-columns:1fr 1fr;}
+  .svc{padding:1.8rem 2rem;border-right:1px solid var(--gray-light);border-bottom:1px solid var(--gray-light);position:relative;transition:background .18s;}
+  .svc:nth-child(2n){border-right:none;}
+  .svc:nth-last-child(-n+2){border-bottom:none;}
+  .svc::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--blue);opacity:0;transition:opacity .2s;}
+  .svc:hover::before{opacity:1;}
+  .svc:hover{background:var(--off-white);}
+  .svc-num{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--blue-light);letter-spacing:1.5px;margin-bottom:.5rem;}
+  .svc-title{font-family:'Montserrat',sans-serif;font-size:14px;font-weight:700;color:var(--text);margin-bottom:.4rem;}
+  .svc-desc{font-size:12.5px;color:var(--gray);line-height:1.6;}
+
+  .contact{background:var(--blue-dark);padding:3rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;}
+  .contact-tag{font-size:10px;font-weight:700;letter-spacing:2.5px;color:var(--accent);text-transform:uppercase;font-family:'Montserrat',sans-serif;margin-bottom:.6rem;}
+  .contact h2{font-family:'Montserrat',sans-serif;font-size:26px;font-weight:700;color:#fff;margin-bottom:.5rem;line-height:1.3;}
+  .contact p{font-size:13.5px;color:rgba(255,255,255,0.55);line-height:1.7;margin-bottom:1.2rem;}
+  .contact-items{display:flex;flex-direction:column;gap:10px;}
+  .contact-item{display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);}
+  .c-dot{width:8px;height:8px;background:var(--accent);flex-shrink:0;}
+  .contact-item span{font-size:13px;color:rgba(255,255,255,0.7);}
+  .contact-item a{font-size:13px;color:#fff;text-decoration:none;font-weight:500;}
+
+  footer{background:#0F1E3D;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;border-top:2px solid var(--blue-mid);}
+  footer small{font-size:11px;color:rgba(255,255,255,0.3);}
+  .footer-links{display:flex;gap:1.5rem;}
+  .footer-links a{font-size:11px;color:rgba(255,255,255,0.3);text-decoration:none;cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="site">
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <a href="tel:+902128762676">📞 +90 212 876 26 76</a>
+      <a href="mailto:info@duzeygroup.com">✉ info@duzeygroup.com</a>
+    </div>
+    <div class="topbar-right">
+      <a href="#">TR</a>&nbsp;&nbsp;<a href="#" style="opacity:.5">EN</a>
+    </div>
+  </div>
+
+  <nav>
+    <div class="logo-wrap">
+      <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+        <polygon points="21,3 37,12 37,30 21,39 5,30 5,12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+        <text x="21" y="26" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="11" font-weight="700" fill="#fff">DG</text>
+      </svg>
+      <div>
+        <div class="logo-main">DÜZEY GROUP</div>
+        <div class="logo-sub">Danışmanlık & Ticaret</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#">Hakkımızda</a>
+      <a href="#">Şirketlerimiz</a>
+      <a href="#">Hizmetler</a>
+      <a href="#">İletişim</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Düzey Group — İstanbul, Türkiye</div>
+      <h1>Güçlü Temeller,<br><span>Geniş Ufuklar</span></h1>
+      <p>Fuar organizasyonu, medikal üretim, yangın güvenliği ve tanıtım hizmetleri alanlarında faaliyet gösteren dört iştirakin çatı kuruluşu.</p>
+      <div class="hero-btns">
+        <button class="btn-accent">Şirketlerimizi Keşfedin</button>
+        <button class="btn-outline">İletişime Geçin</button>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="hero-stat"><div class="hero-stat-num">4</div><div class="hero-stat-label">Grup Şirketi</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">4</div><div class="hero-stat-label">Sektör</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">TR</div><div class="hero-stat-label">Türkiye Merkezli</div></div>
+    </div>
+  </div>
+
+  <div class="marquee-bar">
+    <div class="marquee-inner">
+      <span>Düzey Fuar</span><span>Düzey Medical</span><span>3F Yangın Söndürme Sistemleri</span><span>Gatesis Tanıtım & Reklam</span><span>Fuar & Etkinlik Yönetimi</span><span>Medikal Üretim</span><span>Yangın Güvenliği</span><span>Reklam & Tanıtım</span>
+      <span>Düzey Fuar</span><span>Düzey Medical</span><span>3F Yangın Söndürme Sistemleri</span><span>Gatesis Tanıtım & Reklam</span><span>Fuar & Etkinlik Yönetimi</span><span>Medikal Üretim</span><span>Yangın Güvenliği</span><span>Reklam & Tanıtım</span>
+    </div>
+  </div>
+
+  <div class="about">
+    <div class="about-text">
+      <div class="section-tag">Hakkımızda</div>
+      <h2>Sektörler arası güç,<br>tek çatı altında</h2>
+      <p>Düzey Group; fuar organizasyonu, sağlık sektörü, yangın güvenliği ve tanıtım hizmetleri alanlarında faaliyet gösteren iştirakleriyle Türkiye'nin büyüyen iş ekosisteminde çok boyutlu değer yaratmaktadır. Danışmanlık kökenli yapımız tüm grup şirketlerine stratejik yetkinlik sağlar.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Grup Şirketi</div></div>
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Sektör</div></div>
+      <div class="stat"><div class="stat-num">B2B</div><div class="stat-label">Odaklı Yapı</div></div>
+      <div class="stat"><div class="stat-num">TR</div><div class="stat-label">Türkiye Merkezli</div></div>
+    </div>
+  </div>
+
+  <div class="sec-header">
+    <h2>Grup Şirketlerimiz</h2>
+    <p>Birbirleriyle entegre çalışan dört şirket</p>
+  </div>
+
+  <div>
+    <div class="company-card">
+      <div class="co-icon">DF</div>
+      <div>
+        <div class="co-sector">Fuar & Etkinlik</div>
+        <div class="co-name">Düzey Fuar</div>
+        <div class="co-desc">Fuar organizasyonu, stand tasarımı ve etkinlik yönetimi hizmetleri.</div>
+      </div>
+      <a class="co-link" href="https://www.duzeyfuar.com" target="_blank">duzeyfuar.com →</a>
+    </div>
+    <div class="company-card">
+      <div class="co-icon">DM</div>
+      <div>
+        <div class="co-sector">Sağlık & Medikal</div>
+        <div class="co-name">Düzey Medical</div>
+        <div class="co-desc">Medikal ürün üretimi ve sağlık sektörüne yönelik çözümler.</div>
+      </div>
+      <a class="co-link" href="https://www.duzeymedical.com" target="_blank">duzeymedical.com →</a>
+    </div>
+    <div class="company-card">
+      <div class="co-icon">3F</div>
+      <div>
+        <div class="co-sector">Yangın Güvenliği</div>
+        <div class="co-name">3F Yangın Söndürme Sistemleri</div>
+        <div class="co-desc">Endüstriyel ve kurumsal yapılar için yangın söndürme sistem çözümleri.</div>
+      </div>
+      <a class="co-link" href="#" target="_blank">Web sitesi →</a>
+    </div>
+    <div class="company-card">
+      <div class="co-icon">GT</div>
+      <div>
+        <div class="co-sector">Medya & Reklam</div>
+        <div class="co-name">Gatesis Tanıtım ve Reklam</div>
+        <div class="co-desc">Kurumsal tanıtım, reklam tasarımı ve marka iletişimi hizmetleri.</div>
+      </div>
+      <a class="co-link" href="#" target="_blank">Web sitesi →</a>
+    </div>
+  </div>
+
+  <div class="sec-header">
+    <h2>Hizmet Alanlarımız</h2>
+    <p>Grup genelinde sunulan temel yetkinlikler</p>
+  </div>
+
+  <div class="services">
+    <div class="svc">
+      <div class="svc-num">01</div>
+      <div class="svc-title">Fuar & Etkinlik Yönetimi</div>
+      <div class="svc-desc">Profesyonel fuar organizasyonu, stand tasarımı ve etkinlik yönetimi çözümleri.</div>
+    </div>
+    <div class="svc">
+      <div class="svc-num">02</div>
+      <div class="svc-title">Medikal Üretim</div>
+      <div class="svc-desc">Sağlık sektörüne yönelik medikal ürün üretimi ve tedarik süreçleri.</div>
+    </div>
+    <div class="svc">
+      <div class="svc-num">03</div>
+      <div class="svc-title">Yangın Güvenlik Sistemleri</div>
+      <div class="svc-desc">Endüstriyel ve kurumsal yapılar için proje, kurulum ve bakım hizmetleri.</div>
+    </div>
+    <div class="svc">
+      <div class="svc-num">04</div>
+      <div class="svc-title">Reklam & Tanıtım Hizmetleri</div>
+      <div class="svc-desc">Kurumsal kimlik, reklam tasarımı ve marka iletişimi çözümleri.</div>
+    </div>
+  </div>
+
+  <div class="contact">
+    <div>
+      <div class="contact-tag">İletişim</div>
+      <h2>Bizimle İletişime Geçin</h2>
+      <p>Grup şirketlerimiz veya hizmetlerimiz hakkında bilgi almak için bize ulaşabilirsiniz.</p>
+      <button class="btn-accent">Mesaj Gönderin</button>
+    </div>
+    <div class="contact-items">
+      <div class="contact-item"><div class="c-dot"></div><a href="https://www.duzeygroup.com">duzeygroup.com</a></div>
+      <div class="contact-item"><div class="c-dot"></div><a href="tel:+902128762676">+90 212 876 26 76</a></div>
+      <div class="contact-item"><div class="c-dot"></div><a href="mailto:info@duzeygroup.com">info@duzeygroup.com</a></div>
+      <div class="contact-item"><div class="c-dot"></div><span>İstanbul, Türkiye</span></div>
+    </div>
+  </div>
+
+  <footer>
+    <small>© 2025 Düzey Group Danışmanlık ve Ticaret A.Ş. — Tüm hakları saklıdır.</small>
+    <div class="footer-links">
+      <a href="#">Gizlilik Politikası</a>
+      <a href="#">Kullanım Koşulları</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
